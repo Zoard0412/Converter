@@ -40,12 +40,20 @@ Xcode parancssori eszközök, valamint a becsomagolandó programok kellenek: `br
 
 Ellenőrzés: `build/Converter.app/Contents/MacOS/Converter --selftest <munkamappa>` minden formátumba átalakít próbafájlokat. A többi diagnosztikai kapcsoló a `build.sh` elején olvasható.
 
-## Felhasznált programok
+## Licenc
 
-A kész app tartalmazza az [FFmpeg](https://ffmpeg.org) (GPL v3, benne x264 és x265), a [libwebp](https://developers.google.com/speed/webp) és a hozzájuk tartozó könyvtárak változatlan Homebrew-változatát. Ezekre a saját licencük érvényes; az app nyilvános terjesztésekor a GPL feltételeit is teljesíteni kell.
+A Converter forráskódja [MIT licencű](LICENSE): szabadon használható, módosítható és terjeszthető.
+
+A letölthető app tartalmazza az [FFmpeg](https://ffmpeg.org), a [libwebp](https://developers.google.com/speed/webp) és a hozzájuk tartozó könyvtárak Homebrew-változatát is. Ezekre nem az MIT, hanem a saját licencük érvényes; a becsomagolt FFmpeg **GPL v3** (x264 és x265 is van benne). A pontos verziók, licencek és forráskódcímek minden kiadás mellett a `THIRD-PARTY.md` fájlban, a teljes licencszövegek az app `Contents/Resources/Licenses` mappájában vannak. Aki a kész appot továbbadja, annak a GPL feltételeit is be kell tartania.
 
 ## English
 
 Converter is a native macOS app that converts video, audio and images between practically any formats. It keeps the original quality by default, can shrink files by quality, bitrate, target size or resolution, and shows an estimated output size up front. Requires an Apple silicon Mac with macOS 27 or later; FFmpeg is bundled. The interface is available in 8 languages.
 
 Download the DMG from the [latest release](../../releases/latest), drag Converter to Applications, then allow it once under **System Settings › Privacy & Security › Open Anyway** (the app is not notarized).
+
+To build from source, install the Xcode command line tools and `brew install ffmpeg webp`, then run `./build.sh`.
+
+### License
+
+Converter's source code is released under the [MIT License](LICENSE). The downloadable app also bundles FFmpeg (GPL v3, with x264 and x265), libwebp and their libraries, which remain under their own licenses. Exact versions, licenses and source code addresses are listed in `THIRD-PARTY.md`, attached to every release; the full license texts are inside the app in `Contents/Resources/Licenses`.

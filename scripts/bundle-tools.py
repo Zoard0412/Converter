@@ -4,6 +4,7 @@
 Használat: bundle-tools.py <cél mappa>
 A cél mappába egy Helpers/ (programok) és egy Frameworks/ (dinamikus könyvtárak) mappa kerül;
 minden hivatkozást relatívra írunk át, így az app Homebrew nélkül is működik.
+A Licenses/ mappába az összetevők licence, Homebrew-receptje és pontos forráscíme kerül.
 """
 import os
 import re
@@ -62,6 +63,61 @@ def deps(path):
             sys.exit(f"hiba: nem található függőség: {ref} (innen: {path})")
         result.append((ref, real))
     return result
+
+
+THIRD_PARTY_HEAD = """# Third-party software in Converter
+
+Converter's own source code is licensed under the MIT License. The application bundle also contains the
+programs and libraries listed below. They are separate works under their own licenses, and the MIT License
+does not apply to them. Converter runs `ffmpeg`, `ffprobe` and `cwebp` as separate processes.
+
+The bundled FFmpeg is built with `--enable-gpl --enable-version3` and with x264 and x265, so FFmpeg as
+distributed here is covered by the **GNU General Public License, version 3 or later**.
+
+The binaries come from Homebrew. Only their library load paths were changed and they were re-signed, by
+`scripts/bundle-tools.py` in https://github.com/Zoard0412/Converter. The complete corresponding source is
+available at the addresses below; the build recipe of each component (options and patches) and its license
+texts are in the `Contents/Resources/Licenses` folder of the application.
+
+| Component | Version | License | Source code |
+|---|---|---|---|
+"""
+
+
+def collect_licenses(paths, dest):
+    """Minden becsomagolt összetevő licence, receptje és forráscíme. Hiányzó adatnál leáll a build."""
+    kegs = {}
+    for p in paths:
+        m = re.match(r"(.*/Cellar/([^/]+)/([^/]+))/", p)
+        if not m:
+            sys.exit(f"hiba: nem Homebrew-csomag, a licence nem állapítható meg: {p}")
+        kegs[m.group(2)] = (m.group(1), m.group(3))
+    rows = []
+    for name, (keg, version) in sorted(kegs.items()):
+        folder = os.path.join(dest, name)
+        os.makedirs(folder)
+        texts = [f for f in os.listdir(keg) if re.match(r"(licen[sc]e|copying|notice|patents)", f, re.I)]
+        recipe = os.path.join(keg, ".brew", name + ".rb")
+        if not texts or not os.path.isfile(recipe):
+            sys.exit(f"hiba: hiányzik a licenc vagy a recept: {keg}")
+        for f in texts:
+            shutil.copyfile(os.path.join(keg, f), os.path.join(folder, f))
+        shutil.copyfile(recipe, os.path.join(folder, name + ".rb"))
+        text = open(recipe).read()
+        url = re.search(r'^  url "([^"]+)"', text, re.M)
+        block = re.search(r"^  license (.*?)(?=^  \w|^$)", text, re.M | re.S)
+        if not url or not block:
+            sys.exit(f"hiba: a receptből nem olvasható ki a forrás vagy a licenc: {recipe}")
+        body = re.sub(r"#.*", "", block.group(1))
+        joined = re.sub(r"any_of: \[([^\]]*)\]", lambda m: " or ".join(re.findall(r'"([^"]+)"', m.group(1))).join('""'), body)
+        spdx = ", ".join(re.findall(r'"([^"]+)"', joined))
+        source = url.group(1)
+        revision = re.search(r'^\s+revision: "([0-9a-f]+)"', text[url.end():url.end() + 200], re.M)
+        if revision:
+            source += f" (commit {revision.group(1)})"
+        rows.append(f"| {name} | {version} | {spdx} | {source} |")
+    with open(os.path.join(dest, "THIRD-PARTY.md"), "w") as f:
+        f.write(THIRD_PARTY_HEAD + "\n".join(rows) + "\n")
 
 
 def main():
@@ -141,6 +197,7 @@ def main():
                 if ref.startswith(("@executable_path/", "@loader_path/", "@rpath/")) or ref.startswith(SYSTEM_PREFIXES):
                     continue
                 sys.exit(f"hiba: külső hivatkozás maradt: {p} → {ref}")
+    collect_licenses(list(tools.values()) + list(libs), os.path.join(dest, "Licenses"))
     env = {"PATH": "/usr/bin:/bin", "HOME": os.environ.get("HOME", "/")}
     for name, flag in (("ffmpeg", "-version"), ("ffprobe", "-version"), ("cwebp", "-version")):
         p = os.path.join(helpers, name)

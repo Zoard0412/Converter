@@ -33,9 +33,12 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/Converter"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 cp -R Resources/*.lproj "$APP/Contents/Resources/"
+mkdir -p "$APP/Contents/Resources/Licenses"
+cp LICENSE "$APP/Contents/Resources/Licenses/Converter-LICENSE.txt"
 if [[ $TOOLS_OK == 1 ]]; then
     cp -R build/tools/Helpers "$APP/Contents/Helpers"
     cp -R build/tools/Frameworks "$APP/Contents/Frameworks"
+    cp -R build/tools/Licenses/ "$APP/Contents/Resources/Licenses"
     # A Homebrew a build gépének macOS-ére fordít: a legkisebb támogatott rendszert a becsomagolt programok szabják meg.
     MIN="$(for f in "$APP"/Contents/Helpers/* "$APP"/Contents/Frameworks/*; do
         otool -l "$f" | awk '/LC_BUILD_VERSION/{b=1} b && $1=="minos"{print $2; exit}'
@@ -75,6 +78,7 @@ if [[ "${1:-}" == "dmg" ]]; then
     mkdir -p dist
     cp -R "$APP" "$STAGE/"
     cp "Resources/Első indítás.txt" "$STAGE/"
+    cp build/tools/Licenses/THIRD-PARTY.md dist/THIRD-PARTY.md
     ln -s /Applications "$STAGE/Applications"
     hdiutil create -volname "Converter $VERSION" -srcfolder "$STAGE" -fs HFS+ -format UDZO -ov -quiet "$DMG"
     rm -rf "${STAGE:?}"

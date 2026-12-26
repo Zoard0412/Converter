@@ -1,5 +1,5 @@
 "CFBundleDisplayName" = "Converter";
 "CFBundleName" = "Converter";
-"NSHumanReadableCopyright" = "Videó-, hang- és képkonvertáló. Az átalakítást az FFmpeg végzi.";
+"NSHumanReadableCopyright" = "Videó-, hang- és képkonvertáló. Az átalakítást az FFmpeg végzi.\n© 2026 Zoard0412 · MIT · FFmpeg: GPL v3";
 "Media file" = "Médiafájl";
 "Folder" = "Mappa";

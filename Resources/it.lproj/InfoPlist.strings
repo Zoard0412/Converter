@@ -1,5 +1,5 @@
 "CFBundleDisplayName" = "Converter";
 "CFBundleName" = "Converter";
-"NSHumanReadableCopyright" = "Convertitore di video, audio e immagini. Conversione a cura di FFmpeg.";
+"NSHumanReadableCopyright" = "Convertitore di video, audio e immagini. Conversione a cura di FFmpeg.\n© 2026 Zoard0412 · MIT · FFmpeg: GPL v3";
 "Media file" = "File multimediale";
 "Folder" = "Cartella";

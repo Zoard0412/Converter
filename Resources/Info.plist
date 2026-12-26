@@ -30,9 +30,9 @@
     <key>CFBundleInfoDictionaryVersion</key>
     <string>6.0</string>
     <key>CFBundleShortVersionString</key>
-    <string>1.2</string>
+    <string>1.2.1</string>
     <key>CFBundleVersion</key>
-    <string>3</string>
+    <string>4</string>
     <key>LSMinimumSystemVersion</key>
     <string>14.0</string>
     <key>LSApplicationCategoryType</key>
@@ -42,7 +42,7 @@
     <key>NSPrincipalClass</key>
     <string>NSApplication</string>
     <key>NSHumanReadableCopyright</key>
-    <string>Video, audio and image converter. Conversion powered by FFmpeg.</string>
+    <string>Video, audio and image converter. Conversion powered by FFmpeg. © 2026 Zoard0412 · MIT · FFmpeg: GPL v3</string>
     <key>CFBundleDocumentTypes</key>
     <array>
         <dict>

@@ -1,5 +1,5 @@
 "CFBundleDisplayName" = "Converter";
 "CFBundleName" = "Converter";
-"NSHumanReadableCopyright" = "Convertor video, audio și imagini. Conversia este realizată de FFmpeg.";
+"NSHumanReadableCopyright" = "Convertor video, audio și imagini. Conversia este realizată de FFmpeg.\n© 2026 Zoard0412 · MIT · FFmpeg: GPL v3";
 "Media file" = "Fișier media";
 "Folder" = "Dosar";
