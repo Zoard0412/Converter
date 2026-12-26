@@ -1,0 +1,12 @@
+CONVERTER – ELSŐ INDÍTÁS
+
+1. Húzd a Converter ikonját az Applications (Alkalmazások) mappára.
+2. Nyisd meg az Alkalmazások mappából. A macOS első alkalommal letiltja, mert az app nincs az Apple-nél hitelesítve.
+3. Rendszerbeállítások › Adatvédelem és biztonság, legalul a Converter mellett: Megnyitás mindenképp. Ez csak egyszer kell.
+
+
+CONVERTER – FIRST LAUNCH
+
+1. Drag Converter onto the Applications folder.
+2. Open it from Applications. macOS blocks it the first time because it is not notarized by Apple.
+3. System Settings › Privacy & Security, at the bottom next to Converter: Open Anyway. You only need to do this once.

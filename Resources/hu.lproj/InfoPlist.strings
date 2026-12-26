@@ -1,0 +1,5 @@
+"CFBundleDisplayName" = "Converter";
+"CFBundleName" = "Converter";
+"NSHumanReadableCopyright" = "Videó-, hang- és képkonvertáló. Az átalakítást az FFmpeg végzi.";
+"Media file" = "Médiafájl";
+"Folder" = "Mappa";

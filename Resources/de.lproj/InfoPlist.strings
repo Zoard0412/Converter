@@ -1,0 +1,5 @@
+"CFBundleDisplayName" = "Converter";
+"CFBundleName" = "Converter";
+"NSHumanReadableCopyright" = "Konverter für Video, Audio und Bilder. Konvertierung durch FFmpeg.";
+"Media file" = "Mediendatei";
+"Folder" = "Ordner";

@@ -1,0 +1,23 @@
+# Fordítás eredménye (a kész app a Releases oldalon van)
+.build/
+build/
+dist/
+*.dmg
+*.zip
+*.app/
+
+# Eszközök saját fájljai
+.swiftpm/
+*.xcodeproj/
+xcuserdata/
+.vscode/
+.idea/
+.claude/
+
+# macOS, naplók, titkok
+.DS_Store
+._*
+*.log
+.env
+.env.*
+*.p12
